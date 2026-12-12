@@ -1,0 +1,217 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STUR Toolbox</title>
+  <style>
+    :root {
+      --bg: #0b100d;
+      --bg2: #111815;
+      --bg3: #17211c;
+      --bg4: #1d2a24;
+      --line: #22332b;
+      --text: #e8f0ec;
+      --muted: #8aa197;
+      --green: #00d27a;
+      --green2: #00a862;
+      --green-soft: rgba(0,210,122,.10);
+      --red: #ff6b6b;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin:0; height:100%; background:var(--bg); color:var(--text); font-family:'Segoe UI',system-ui,-apple-system,sans-serif; overflow:hidden; }
+    button { font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+    ::-webkit-scrollbar { width:10px; height:10px; }
+    ::-webkit-scrollbar-track { background:transparent; }
+    ::-webkit-scrollbar-thumb { background:#263a31; border-radius:10px; }
+    .app { display:grid; grid-template-columns: 280px 1fr; grid-template-rows: 72px 1fr 180px; height:100vh; }
+    .top {
+      grid-column:1/3; display:flex; align-items:center; justify-content:space-between;
+      padding:0 28px; border-bottom:1px solid var(--line);
+      background:linear-gradient(180deg,#0f1613 0%, #0b100d 100%);
+    }
+    .brand { display:flex; align-items:baseline; gap:14px; }
+    .logo { font-size:30px; font-weight:800; letter-spacing:1px; color:var(--green); }
+    .logo span { color:var(--text); font-weight:600; }
+    .subtitle { color:var(--muted); font-size:13px; letter-spacing:.3px; }
+    .top-actions { display:flex; gap:10px; align-items:center; }
+    .btn {
+      height:40px; padding:0 18px; border-radius:10px; font-weight:600; font-size:13px;
+      border:1px solid var(--line); background:var(--bg3); color:var(--text);
+      transition:.15s; display:inline-flex; align-items:center; gap:8px;
+    }
+    .btn:hover { background:var(--bg4); border-color:#355248; }
+    .btn.primary { background:var(--green); color:#062012; border-color:var(--green); }
+    .btn.primary:hover { background:#2de08f; }
+    .btn.ghost { background:transparent; }
+    .btn.small { height:34px; padding:0 14px; font-size:12px; }
+    .btn:disabled { opacity:.5; cursor:default; }
+
+    .side {
+      border-right:1px solid var(--line); background:#0d1411; padding:18px 14px; overflow:auto;
+    }
+    .side-title { font-size:11px; font-weight:700; color:var(--muted); letter-spacing:1.2px; padding:6px 10px; margin-bottom:8px; }
+    .group {
+      display:flex; align-items:center; gap:10px; padding:12px 12px; border-radius:10px;
+      color:#c9d8d1; font-size:14px; font-weight:500; margin-bottom:4px; cursor:pointer;
+    }
+    .group:hover { background:var(--bg3); color:var(--text); }
+    .group.active { background:var(--green-soft); color:var(--green); }
+    .group .dot { width:8px; height:8px; border-radius:50%; background:#355248; flex:0 0 auto; }
+    .group.active .dot { background:var(--green); box-shadow:0 0 0 4px rgba(0,210,122,.10); }
+    .group .count { margin-left:auto; font-size:11px; color:var(--muted); background:#15201b; padding:3px 8px; border-radius:999px; }
+    .group.active .count { color:var(--green); background:rgba(0,210,122,.12); }
+
+    .main { padding:24px 28px; overflow:auto; background:radial-gradient(1200px 500px at 70% -10%, rgba(0,210,122,.06), transparent 60%); }
+    .main-head { display:flex; align-items:flex-end; justify-content:space-between; margin-bottom:20px; gap:20px; }
+    .main-head h1 { margin:0; font-size:28px; font-weight:700; letter-spacing:.2px; }
+    .main-head p { margin:6px 0 0; color:var(--muted); font-size:13px; }
+    .main-tools { display:flex; gap:10px; align-items:center; }
+    .search {
+      width:280px; height:40px; border-radius:10px; border:1px solid var(--line);
+      background:var(--bg2); color:var(--text); padding:0 14px; font:inherit; font-size:13px; outline:none;
+    }
+    .search:focus { border-color:#356a57; }
+    .items { display:flex; flex-direction:column; gap:10px; }
+    .card {
+      display:grid; grid-template-columns: auto 1fr auto; gap:16px; align-items:center;
+      background:var(--bg2); border:1px solid var(--line); border-radius:var(--radius);
+      padding:16px 18px; transition:.15s;
+    }
+    .card:hover { border-color:#2f4a40; background:#141d19; }
+    .check {
+      width:20px; height:20px; border-radius:6px; border:2px solid #3a4f47; background:#0f1613;
+      display:flex; align-items:center; justify-content:center; cursor:pointer; flex:0 0 auto;
+    }
+    .check.on { background:var(--green); border-color:var(--green); }
+    .check.on::after { content:'âœ“'; color:#062012; font-size:13px; font-weight:800; line-height:1; }
+    .card-name { font-size:15px; font-weight:600; margin-bottom:4px; }
+    .card-note { font-size:12px; color:var(--muted); line-height:1.45; }
+    .meta { display:flex; gap:8px; margin-top:8px; align-items:center; flex-wrap:wrap; }
+    .badge {
+      font-size:10px; font-weight:700; letter-spacing:.6px; padding:5px 9px; border-radius:999px;
+      background:#1a2a24; color:#8ecfb2; border:1px solid #264238;
+    }
+    .badge.winget { color:#8ecfb2; }
+    .badge.url { color:#a7d7ff; background:#16232d; border-color:#29455a; }
+    .badge.page { color:#f0d38a; background:#2a2416; border-color:#5a4a29; }
+    .badge.mas { color:#ffb3b3; background:#2a1818; border-color:#5a2929; }
+    .badge.ps { color:#d3b7ff; background:#221a2d; border-color:#4a3560; }
+    .card-actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; justify-content:flex-end; }
+    .icon-btn {
+      height:36px; padding:0 14px; border-radius:9px; border:1px solid var(--line); background:#18221d;
+      color:#d7e5df; font-size:12px; font-weight:600;
+    }
+    .icon-btn:hover { background:#20302a; border-color:#3a5a4e; }
+    .icon-btn.green { background:rgba(0,210,122,.12); color:var(--green); border-color:rgba(0,210,122,.25); }
+    .icon-btn.green:hover { background:rgba(0,210,122,.20); }
+
+    .bottom {
+      grid-column:1/3; border-top:1px solid var(--line); background:#0a0f0d;
+      display:grid; grid-template-rows: auto 1fr; min-height:0;
+    }
+    .bottom-bar {
+      display:flex; align-items:center; justify-content:space-between; padding:10px 20px;
+      border-bottom:1px solid #16201c; gap:16px;
+    }
+    .bottom-left { display:flex; align-items:center; gap:14px; min-width:0; }
+    .status { font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .progress-wrap { width:260px; height:8px; background:#16221d; border-radius:999px; overflow:hidden; flex:0 0 auto; }
+    .progress { height:100%; width:0%; background:linear-gradient(90deg, var(--green2), var(--green)); transition:width .15s; }
+    .log {
+      margin:0; padding:14px 20px; overflow:auto; font-family:Consolas,'Cascadia Mono',monospace;
+      font-size:12px; line-height:1.7; color:#9bc7ab; background:#080c0a;
+    }
+    .log .err { color:#ff9a9a; }
+    .empty { color:var(--muted); padding:40px 0; text-align:center; }
+    @media (max-width: 980px) {
+      .app { grid-template-columns: 1fr; grid-template-rows: 72px auto 1fr 180px; }
+      .top { grid-column:1; }
+      .side { border-right:0; border-bottom:1px solid var(--line); display:flex; overflow:auto; gap:6px; padding:12px; }
+      .side-title { display:none; }
+      .group { white-space:nowrap; margin:0; }
+      .bottom { grid-column:1; }
+    }
+
+    /* modo compacto */
+    body.compact .card { grid-template-columns: 28px minmax(0,1fr) auto; padding:8px 10px; gap:10px; border-radius:10px; }
+    body.compact .card-note, body.compact .meta { display:none !important; }
+    body.compact .card-actions .icon-btn:not(.primary-action):not(.keep-compact) { display:none !important; }
+    body.compact .card-name { font-size:14px; }
+    body.compact .items { gap:6px; }
+    body.compact #groupSub { display:none; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">STUR <span>Toolbox</span></div>
+        
+      </div>
+      <div class="top-actions">
+        <button class="btn ghost" id="btnDetect">Detectar meu PC</button>
+        <button class="btn ghost" id="btnDownloads">Pasta de downloads</button>
+        <button class="btn primary" id="btnRunSelected">Instalar selecionados</button>
+      </div>
+    </header>
+
+    <aside class="side">
+      <div class="side-title">CATEGORIAS</div>
+      <div id="groups"></div>
+    </aside>
+
+    <main class="main">
+      <div class="main-head">
+        <div>
+          <h1 id="groupTitle">Drivers</h1>
+          <p id="groupSub">Selecione um item para baixar/instalar, ou marque varios para instalar em lote.</p>
+        </div>
+        <div class="main-tools">
+          <button class="btn ghost" id="btnDownloadAll">Baixar tudo</button>
+          <button class="btn" id="btnInstallAll">Instalar tudo</button>
+          <button class="btn ghost" id="btnView" title="Alternar modo compacto">Modo compacto</button>
+          <input class="search" id="search" placeholder="Buscar item..." />
+        </div>
+      </div>
+      <div id="detectPanel" style="display:none;margin-bottom:16px;padding:18px;border:1px solid #29453a;border-radius:14px;background:#101a16"></div>
+      <div id="profileBar" style="display:none;margin-bottom:12px;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;border:1px solid #22332b;border-radius:10px;background:#101815">
+        <span style="color:#8aa197;font-size:12px;margin-right:6px">Perfis:</span>
+        <button class="icon-btn" id="pfBasic">BÃ¡sico (casa)</button>
+        <button class="icon-btn" id="pfOffice">EscritÃ³rio</button>
+        <button class="icon-btn" id="pfGamer">Gamer</button>
+        <button class="icon-btn" id="pfTech">TÃ©cnico/TI</button>
+        <button class="icon-btn" id="pfClear">Limpar seleÃ§Ã£o</button>
+      </div>
+      <div class="items" id="items"></div>
+    </main>
+
+    <section class="bottom">
+      <div class="bottom-bar">
+        <div class="bottom-left">
+          <button class="btn small ghost" id="btnToggleLog" style="height:28px;padding:0 10px">Ocultar log</button>
+          <button class="btn small ghost" id="btnCancel" style="height:28px;padding:0 10px;border-color:#5a2a2a;color:#ffb3b3;display:none">Cancelar</button>
+          <strong style="font-size:12px;color:#b8cdc3;letter-spacing:.5px">LOG</strong>
+          <span class="status" id="status">Pronto.</span>
+        </div>
+        <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+      </div>
+      <pre class="log" id="log"></pre>
+    </section>
+  </div>
+  <div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);align-items:center;justify-content:center;z-index:9999">
+    <div style="width:min(520px,92vw);background:#121a17;border:1px solid #2a3f36;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.45);padding:20px">
+      <div id="modalTitle" style="font-size:18px;font-weight:700;color:#e8f0ec;margin-bottom:10px">Confirmar</div>
+      <div id="modalMsg" style="font-size:14px;color:#b8cdc3;line-height:1.6;white-space:pre-wrap"></div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px">
+        <button class="btn ghost" id="modalCancel">Cancelar</button>
+        <button class="btn" id="modalOk">Confirmar</button>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
+
+

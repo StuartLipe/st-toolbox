@@ -1,0 +1,51 @@
+{
+  "name": "stur-toolbox",
+  "version": "1.0.0",
+  "private": true,
+  "description": "STUR Toolbox - pos-formatacao (drivers, apps, ativacao)",
+  "author": {
+    "name": "StuartLipe"
+  },
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron electron/main.cjs",
+    "pack": "electron-builder --win portable",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.stur.toolbox",
+    "productName": "STUR Toolbox",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "ui/**/*",
+      "config.json",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "signAndEditExecutable": false,
+      "icon": "build/icon.png"
+    },
+    "portable": {
+      "artifactName": "STUR-Toolbox.exe"
+    },
+    "asar": true,
+    "electronDist": "C:/Users/Administrator/Documents/st/codigo-fonte/node_modules/electron/dist",
+    "electronVersion": "39.8.10"
+  }
+}

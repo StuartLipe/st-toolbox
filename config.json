@@ -1,0 +1,798 @@
+{
+  "name": "STUR Toolbox",
+  "version": "1.0.0",
+  "owner": "StuartLipe",
+  "repo": "st-toolbox",
+  "groups": [
+    {
+      "name": "Drivers - Video (GPU)",
+      "items": [
+        {
+          "id": "nvidia-app",
+          "name": "NVIDIA App (auto-detecta driver) [RECOMENDADO]",
+          "type": "url",
+          "url": "https://us.download.nvidia.com/nvapp/client/11.0.6.383/NVIDIA_app_v11.0.6.383.exe",
+          "args": "/s",
+          "note": "Instala o NVIDIA App que detecta e instala o driver certo para a RTX 2060."
+        },
+        {
+          "id": "nvidia-driver-page",
+          "name": "NVIDIA Driver - pagina manual (RTX 2060)",
+          "type": "page",
+          "url": "https://www.nvidia.com/Download/driverResults.aspx/224154/en-us/",
+          "note": "Pagina oficial do driver Game Ready. Use se preferir escolher a versao manualmente."
+        },
+        {
+          "id": "nvidia-driver-search",
+          "name": "NVIDIA - busca de driver (todas as GPUs)",
+          "type": "page",
+          "url": "https://www.nvidia.com/Download/index.aspx",
+          "note": "Busca manual no site da NVIDIA."
+        },
+        {
+          "id": "amd-adrenalin",
+          "name": "AMD Adrenalin (auto-detect)",
+          "type": "page",
+          "url": "https://www.amd.com/en/support/download/drivers.html",
+          "note": "Auto-detect da AMD (para GPUs AMD)."
+        },
+        {
+          "id": "intel-gpu",
+          "name": "Intel Graphics / Arc",
+          "type": "page",
+          "url": "https://www.intel.com/content/www/us/en/download-center/home.html",
+          "note": "Central de download Intel (GPU/chipset/rede)."
+        }
+      ]
+    },
+    {
+      "name": "Drivers - Intel",
+      "items": [
+        {
+          "id": "intel-dsa",
+          "name": "Intel Driver & Support Assistant",
+          "type": "winget",
+          "note": "Detecta e instala drivers Intel automaticamente (chipset, rede, wifi, graphics). Recomendado para PCs Intel.",
+          "url": "https://www.intel.com/content/www/us/en/support/detect.html",
+          "wingetId": "Intel.IntelDriverAndSupportAssistant",
+          "officialUrl": "https://www.intel.com/content/www/us/en/support/detect.html"
+        },
+        {
+          "id": "intel-chipset",
+          "name": "Intel Chipset INF Utility",
+          "type": "page",
+          "note": "Driver de chipset Intel.",
+          "url": "https://www.intel.com/content/www/us/en/download/19347/chipset-inf-utility.html"
+        },
+        {
+          "id": "intel-graphics",
+          "name": "Intel Graphics Driver",
+          "type": "page",
+          "note": "Driver de vídeo Intel (Arc/Iris Xe/UHD).",
+          "url": "https://www.intel.com/content/www/us/en/download/785597/intel-arc-iris-xe-graphics-windows.html"
+        },
+        {
+          "id": "intel-wifi",
+          "name": "Intel Wi-Fi Driver",
+          "type": "page",
+          "note": "Driver Wi-Fi Intel.",
+          "url": "https://www.intel.com/content/www/us/en/download/19351/windows-10-and-windows-11-wi-fi-drivers-for-intel-wireless-adapters.html"
+        },
+        {
+          "id": "intel-ethernet",
+          "name": "Intel Ethernet Driver",
+          "type": "page",
+          "note": "Driver rede Intel.",
+          "url": "https://www.intel.com/content/www/us/en/download/18293/intel-network-adapter-driver-for-windows-10.html"
+        }
+      ]
+    },
+    {
+      "name": "Drivers - Chipset / Placa-mãe",
+      "items": [
+        {
+          "id": "amd-chipset-b550",
+          "name": "AMD Chipset B550 (AM4) - pagina oficial",
+          "type": "page",
+          "url": "https://www.amd.com/en/support/downloads/drivers.html/chipsets/am4/b550.html",
+          "note": "Driver de chipset AMD para B550/AM4 (Ryzen 5700X). Baixe o Windows 10/11."
+        },
+        {
+          "id": "gigabyte-b550m-support",
+          "name": "Gigabyte B550M AORUS ELITE - pagina de suporte",
+          "type": "page",
+          "url": "https://www.gigabyte.com/Motherboard/B550M-AORUS-ELITE-rev-1x/support",
+          "note": "Todos os drivers da sua placa-mae (LAN, audio, chipset, BIOS)."
+        }
+      ]
+    },
+    {
+      "name": "Drivers - Áudio / Rede",
+      "items": [
+        {
+          "id": "realtek-audio-gigabyte",
+          "name": "Realtek Audio (via pagina Gigabyte B550M)",
+          "type": "page",
+          "url": "https://www.gigabyte.com/Motherboard/B550M-AORUS-ELITE-rev-1x/support#support-dl-driver",
+          "note": "Driver de audio Realtek recomendado para a B550M AORUS ELITE."
+        },
+        {
+          "id": "realtek-lan-gigabyte",
+          "name": "Realtek LAN (via pagina Gigabyte B550M)",
+          "type": "page",
+          "url": "https://www.gigabyte.com/Motherboard/B550M-AORUS-ELITE-rev-1x/support#support-dl-driver",
+          "note": "Driver de rede Realtek PCIe GbE da sua placa."
+        },
+        {
+          "id": "realtek-generic",
+          "name": "Realtek - site oficial (generico)",
+          "type": "page",
+          "url": "https://www.realtek.com/Download/List?cate_id=584",
+          "note": "Downloads genericos Realtek (audio/rede)."
+        }
+      ]
+    },
+    {
+      "name": "Runtimes / Dependencias",
+      "items": [
+        {
+          "id": "vcredist-aio",
+          "name": "Visual C++ Redistributable AIO (2005-2022)",
+          "type": "page",
+          "url": "https://github.com/abbodi1406/vcredist/releases/latest",
+          "note": "Pacote AIO do abbodi1406. Baixe o VisualCppRedist_AIO_x86_x64.exe e rode."
+        },
+        {
+          "id": "dxweb",
+          "name": "DirectX End-User Runtime (web)",
+          "type": "url",
+          "url": "https://download.microsoft.com/download/1/7/1/1718CCC4-6315-4D8E-9543-8E28A4E18C4C/dxwebsetup.exe",
+          "args": "/Q",
+          "note": "Runtime DirectX da Microsoft."
+        },
+        {
+          "id": "dotnet8-desktop",
+          "name": ".NET Desktop Runtime 8",
+          "type": "winget",
+          "wingetId": "Microsoft.DotNet.DesktopRuntime.8",
+          "note": "Runtime .NET 8 (muitos apps precisam)."
+        },
+        {
+          "id": "dotnet6-desktop",
+          "name": ".NET Desktop Runtime 6",
+          "type": "winget",
+          "wingetId": "Microsoft.DotNet.DesktopRuntime.6",
+          "note": "Runtime .NET 6 (LTS)."
+        }
+      ]
+    },
+    {
+      "name": "Pós-Formatação (Checklist)",
+      "items": [
+        {
+          "id": "wu-open",
+          "name": "1) Abrir Windows Update",
+          "note": "Verifique atualizações e reinicie antes de instalar drivers manualmente.",
+          "type": "ps",
+          "command": "Start-Process ms-settings:windowsupdate; Write-Host 'Windows Update aberto. Instale as atualizações e reinicie se necessário.' -ForegroundColor Green"
+        },
+        {
+          "id": "winget-check",
+          "name": "2) Verificar winget / App Installer",
+          "note": "Confere se o winget está disponível (necessário para installs rápidos).",
+          "type": "ps",
+          "command": "$w = Get-Command winget -ErrorAction SilentlyContinue; if($w){ Write-Host ('winget OK: ' + $w.Source) -ForegroundColor Green; winget --version } else { Write-Host 'winget NÃO encontrado. Instale/atualize o App Installer pela Microsoft Store.' -ForegroundColor Yellow; Start-Process 'ms-windows-store://pdp/?ProductId=9NBLGGH4NNS1' }"
+        },
+        {
+          "id": "restore-point-check",
+          "name": "3) Criar ponto de restauração",
+          "note": "Faça antes de instalar drivers/ajustes.",
+          "type": "ps",
+          "command": "try { Checkpoint-Computer -Description 'STUR-PosFormatacao' -RestorePointType 'MODIFY_SETTINGS' -ErrorAction Stop; Write-Host 'Ponto de restauração criado.' -ForegroundColor Green } catch { Write-Host ('Falhou: ' + $_.Exception.Message) -ForegroundColor Yellow; Write-Host 'Ative a Proteção do Sistema se necessário.' -ForegroundColor Yellow }"
+        },
+        {
+          "id": "detect-reminder",
+          "name": "4) Detectar PC (drivers faltando)",
+          "note": "Use o botão “Detectar meu PC” no topo. Se o Windows Update estiver instalando drivers, espere terminar e reinicie.",
+          "type": "page",
+          "url": "https://www.microsoft.com/windows/windows-update"
+        },
+        {
+          "id": "store-appinstaller",
+          "name": "Atualizar App Installer (Microsoft Store)",
+          "note": "Atualiza o winget/App Installer.",
+          "type": "page",
+          "url": "ms-windows-store://pdp/?ProductId=9NBLGGH4NNS1"
+        }
+      ]
+    },
+    {
+      "name": "Apps",
+      "items": [
+        {
+          "id": "discord-stable",
+          "name": "Discord (Stable)",
+          "type": "winget",
+          "wingetId": "Discord.Discord",
+          "note": "Discord versao normal.",
+          "officialUrl": "https://discord.com/download",
+          "section": "Discord"
+        },
+        {
+          "id": "discord-canary",
+          "name": "Discord Canary",
+          "type": "winget",
+          "wingetId": "Discord.Discord.Canary",
+          "note": "Discord Canary (testes).",
+          "officialUrl": "https://discord.com/api/downloads/distributions/app/installers/latest?channel=canary&platform=win&arch=x64",
+          "section": "Discord"
+        },
+        {
+          "id": "discord-ptb",
+          "name": "Discord PTB",
+          "type": "winget",
+          "wingetId": "Discord.Discord.PTB",
+          "note": "Discord Public Test Build.",
+          "officialUrl": "https://discord.com/api/downloads/distributions/app/installers/latest?channel=ptb&platform=win&arch=x64",
+          "section": "Discord"
+        },
+        {
+          "id": "discord-dev",
+          "name": "Discord Development",
+          "type": "winget",
+          "wingetId": "Discord.Discord.Development",
+          "note": "Discord Development (alpha).",
+          "officialUrl": "https://discord.com/api/downloads/distributions/app/installers/latest?channel=development&platform=win&arch=x64",
+          "section": "Discord"
+        },
+        {
+          "id": "chrome",
+          "name": "Google Chrome",
+          "type": "winget",
+          "wingetId": "Google.Chrome",
+          "note": "Navegador Google Chrome.",
+          "officialUrl": "https://www.google.com/chrome/",
+          "section": "Navegadores"
+        },
+        {
+          "id": "firefox",
+          "name": "Mozilla Firefox",
+          "type": "winget",
+          "wingetId": "Mozilla.Firefox",
+          "note": "Navegador Firefox.",
+          "officialUrl": "https://www.mozilla.org/firefox/new/",
+          "section": "Navegadores"
+        },
+        {
+          "id": "brave",
+          "name": "Brave Browser",
+          "type": "winget",
+          "wingetId": "Brave.Brave",
+          "note": "Brave (Chromium com bloqueio de ads).",
+          "officialUrl": "https://brave.com/download/",
+          "section": "Navegadores"
+        },
+        {
+          "id": "opera-gx",
+          "name": "Opera GX",
+          "type": "winget",
+          "wingetId": "Opera.OperaGX",
+          "note": "Opera GX (gamer).",
+          "officialUrl": "https://www.opera.com/gx",
+          "section": "Navegadores"
+        },
+        {
+          "id": "vivaldi",
+          "name": "Vivaldi",
+          "type": "winget",
+          "wingetId": "Vivaldi.Vivaldi",
+          "note": "Vivaldi.",
+          "officialUrl": "https://vivaldi.com/download/",
+          "section": "Navegadores"
+        },
+        {
+          "id": "whatsapp",
+          "name": "WhatsApp Desktop",
+          "type": "winget",
+          "note": "WhatsApp (Microsoft Store/winget).",
+          "wingetId": "9NKSQGP7F2NH",
+          "officialUrl": "https://www.whatsapp.com/download",
+          "section": "Comunicação / Jogos"
+        },
+        {
+          "id": "telegram",
+          "name": "Telegram Desktop",
+          "type": "winget",
+          "note": "Telegram.",
+          "wingetId": "Telegram.TelegramDesktop",
+          "officialUrl": "https://desktop.telegram.org/",
+          "section": "Comunicação / Jogos"
+        },
+        {
+          "id": "spotify",
+          "name": "Spotify",
+          "type": "winget",
+          "note": "Spotify.",
+          "wingetId": "Spotify.Spotify",
+          "officialUrl": "https://www.spotify.com/download/windows/",
+          "section": "Comunicação / Jogos"
+        },
+        {
+          "id": "steam",
+          "name": "Steam",
+          "type": "winget",
+          "note": "Steam.",
+          "wingetId": "Valve.Steam",
+          "officialUrl": "https://store.steampowered.com/about/",
+          "section": "Comunicação / Jogos"
+        },
+        {
+          "id": "epic",
+          "name": "Epic Games Launcher",
+          "type": "winget",
+          "note": "Epic Games.",
+          "wingetId": "EpicGames.EpicGamesLauncher",
+          "officialUrl": "https://store.epicgames.com/en-US/download",
+          "section": "Comunicação / Jogos"
+        },
+        {
+          "id": "7zip",
+          "name": "7-Zip",
+          "type": "winget",
+          "wingetId": "7zip.7zip",
+          "note": "Compactador.",
+          "officialUrl": "https://www.7-zip.org/download.html",
+          "section": "Utilitarios"
+        },
+        {
+          "id": "winrar",
+          "name": "WinRAR",
+          "type": "winget",
+          "wingetId": "RARLab.WinRAR",
+          "note": "WinRAR.",
+          "officialUrl": "https://www.win-rar.com/download.html",
+          "section": "Utilitarios"
+        },
+        {
+          "id": "everything",
+          "name": "Everything (busca)",
+          "type": "winget",
+          "wingetId": "voidtools.Everything",
+          "note": "Busca instantanea de arquivos.",
+          "officialUrl": "https://www.voidtools.com/downloads/",
+          "section": "Utilitarios"
+        },
+        {
+          "id": "notepadpp",
+          "name": "Notepad++",
+          "type": "winget",
+          "wingetId": "Notepad++.Notepad++",
+          "note": "Editor de texto.",
+          "officialUrl": "https://notepad-plus-plus.org/downloads/",
+          "section": "Utilitarios"
+        },
+        {
+          "id": "vlc",
+          "name": "VLC",
+          "type": "winget",
+          "wingetId": "VideoLAN.VLC",
+          "note": "Player de video.",
+          "officialUrl": "https://www.videolan.org/vlc/",
+          "section": "Utilitarios"
+        },
+        {
+          "id": "sharex",
+          "name": "ShareX",
+          "type": "winget",
+          "note": "Print/gravador de tela avançado.",
+          "wingetId": "ShareX.ShareX",
+          "officialUrl": "https://getsharex.com/downloads",
+          "section": "Utilitarios"
+        },
+        {
+          "id": "lightshot",
+          "name": "Lightshot",
+          "type": "winget",
+          "note": "Print rápido.",
+          "wingetId": "Skillbrains.Lightshot",
+          "section": "Utilitarios"
+        },
+        {
+          "id": "bstcleaner",
+          "name": "BlueStacks Cleaner (BSTCleaner)",
+          "type": "url",
+          "note": "Ferramenta oficial de limpeza do BlueStacks. Use se for reinstalar/limpar BlueStacks.",
+          "url": "https://cdn3.bluestacks.com/support_files/BSTCleaner_native.exe",
+          "section": "Utilitarios"
+        },
+        {
+          "id": "node-lts",
+          "name": "Node.js LTS",
+          "type": "winget",
+          "note": "Node.js LTS (inclui npm). Necessário para OpenCode/CLIs.",
+          "wingetId": "OpenJS.NodeJS.LTS",
+          "officialUrl": "https://nodejs.org/en/download",
+          "section": "Dev / Programação"
+        },
+        {
+          "id": "git",
+          "name": "Git",
+          "type": "winget",
+          "note": "Git para Windows.",
+          "wingetId": "Git.Git",
+          "officialUrl": "https://git-scm.com/download/win",
+          "section": "Dev / Programação"
+        },
+        {
+          "id": "vscode",
+          "name": "Visual Studio Code",
+          "type": "winget",
+          "note": "Editor VS Code.",
+          "wingetId": "Microsoft.VisualStudioCode",
+          "officialUrl": "https://code.visualstudio.com/download",
+          "section": "Dev / Programação"
+        },
+        {
+          "id": "opencode-npm",
+          "name": "OpenCode (instalar via npm -g)",
+          "type": "ps",
+          "note": "Instala o OpenCode globalmente via npm. Requer Node.js instalado antes.",
+          "command": "npm install -g opencode-ai@latest; Write-Host 'OpenCode instalado. Abra um novo terminal e rode: opencode'",
+          "section": "Dev / Programação"
+        },
+        {
+          "id": "opencode-page",
+          "name": "OpenCode (site/docs)",
+          "type": "page",
+          "note": "Site oficial do OpenCode (referência/instalação).",
+          "url": "https://opencode.ai",
+          "section": "Dev / Programação"
+        },
+        {
+          "id": "logi-ghub",
+          "name": "Logitech G HUB",
+          "type": "winget",
+          "note": "Software Logitech para mouse/teclado/headset gamer (G series).",
+          "wingetId": "Logitech.GHUB",
+          "officialUrl": "https://www.logitechg.com/pt-br/innovation/g-hub.html",
+          "section": "Periféricos"
+        },
+        {
+          "id": "logi-options",
+          "name": "Logitech Options+",
+          "type": "winget",
+          "note": "Software Logitech para periféricos não-gamer (MX, etc).",
+          "wingetId": "Logitech.OptionsPlus",
+          "officialUrl": "https://www.logitech.com/pt-br/software/logi-options-plus.html",
+          "section": "Periféricos"
+        },
+        {
+          "id": "razer-synapse",
+          "name": "Razer Synapse",
+          "type": "winget",
+          "note": "Software Razer (Synapse).",
+          "wingetId": "RazerInc.RazerInstaller",
+          "officialUrl": "https://www.razer.com/synapse-3",
+          "section": "Periféricos"
+        },
+        {
+          "id": "corsair-icue",
+          "name": "Corsair iCUE",
+          "type": "winget",
+          "note": "Software Corsair (teclado/mouse/RAM/fans).",
+          "wingetId": "Corsair.iCUE.5",
+          "officialUrl": "https://www.corsair.com/us/en/s/icue",
+          "section": "Periféricos"
+        },
+        {
+          "id": "steelseries-gg",
+          "name": "SteelSeries GG",
+          "type": "winget",
+          "note": "Software SteelSeries (mouse/headset/teclado).",
+          "wingetId": "SteelSeries.GG",
+          "officialUrl": "https://steelseries.com/gg",
+          "section": "Periféricos"
+        },
+        {
+          "id": "hyperx-ngenuity",
+          "name": "HyperX NGENUITY",
+          "type": "winget",
+          "note": "Software HyperX.",
+          "wingetId": "HP.HyperXNGENUITY",
+          "section": "Periféricos"
+        },
+        {
+          "id": "rufus",
+          "name": "Rufus (criar pendrive bootável)",
+          "type": "winget",
+          "note": "Criar USB bootável do Windows/Linux.",
+          "wingetId": "Rufus.Rufus",
+          "officialUrl": "https://rufus.ie/",
+          "section": "Ferramentas"
+        },
+        {
+          "id": "ventoy",
+          "name": "Ventoy",
+          "type": "winget",
+          "note": "Pendrive multiboot.",
+          "wingetId": "Ventoy.Ventoy",
+          "section": "Ferramentas"
+        },
+        {
+          "id": "anydesk",
+          "name": "AnyDesk",
+          "type": "winget",
+          "note": "Acesso remoto.",
+          "wingetId": "AnyDesk.AnyDesk",
+          "officialUrl": "https://anydesk.com/pt/downloads/windows",
+          "section": "Ferramentas"
+        },
+        {
+          "id": "rustdesk",
+          "name": "RustDesk",
+          "type": "winget",
+          "note": "Acesso remoto open-source.",
+          "wingetId": "RustDesk.RustDesk",
+          "officialUrl": "https://rustdesk.com/",
+          "section": "Ferramentas"
+        },
+        {
+          "id": "cpuz",
+          "name": "CPU-Z",
+          "type": "winget",
+          "note": "Info de CPU/placa-mãe/RAM.",
+          "wingetId": "CPUID.CPU-Z",
+          "officialUrl": "https://www.cpuid.com/softwares/cpu-z.html",
+          "section": "Ferramentas"
+        },
+        {
+          "id": "hwinfo",
+          "name": "HWiNFO",
+          "type": "winget",
+          "note": "Diagnóstico completo de hardware.",
+          "wingetId": "REALiX.HWiNFO",
+          "officialUrl": "https://www.hwinfo.com/download/",
+          "section": "Ferramentas"
+        },
+        {
+          "id": "crystaldisk",
+          "name": "CrystalDiskInfo",
+          "type": "winget",
+          "note": "Saúde do SSD/HD (SMART).",
+          "wingetId": "CrystalDewWorld.CrystalDiskInfo",
+          "officialUrl": "https://crystalmark.info/en/software/crystaldiskinfo/",
+          "section": "Ferramentas"
+        },
+        {
+          "id": "wiztree",
+          "name": "WizTree",
+          "type": "winget",
+          "note": "Ver o que ocupa espaço no disco.",
+          "wingetId": "AntibodySoftware.WizTree",
+          "section": "Ferramentas"
+        },
+        {
+          "id": "powertoys",
+          "name": "Microsoft PowerToys",
+          "type": "winget",
+          "note": "Utilitários Microsoft (FancyZones, PowerRename, etc).",
+          "wingetId": "Microsoft.PowerToys",
+          "officialUrl": "https://learn.microsoft.com/windows/powertoys/install",
+          "section": "Ferramentas"
+        },
+        {
+          "id": "ddu",
+          "name": "DDU (Display Driver Uninstaller)",
+          "type": "page",
+          "note": "Limpar driver de vídeo (NVIDIA/AMD/Intel) antes de reinstalar.",
+          "url": "https://www.guru3d.com/download/display-driver-uninstaller-download/",
+          "section": "Ferramentas"
+        },
+        {
+          "id": "nvidia-app-tool",
+          "name": "NVIDIA App (download página)",
+          "type": "page",
+          "note": "App oficial NVIDIA (drivers + overlay).",
+          "url": "https://www.nvidia.com/en-us/software/nvidia-app/",
+          "section": "Ferramentas"
+        },
+        {
+          "id": "crd-host",
+          "name": "Chrome Remote Desktop Host",
+          "type": "url",
+          "note": "Acesso remoto Google (host). Instale e depois configure no site.",
+          "url": "https://dl.google.com/dl/edgedl/chrome-remote-desktop/chromeremotedesktophost.msi",
+          "officialUrl": "https://remotedesktop.google.com/access",
+          "section": "Ferramentas",
+          "officialLabel": "Configurar (site)"
+        },
+        {
+          "id": "sumatrapdf",
+          "name": "SumatraPDF",
+          "note": "Leitor de PDF leve (ótimo para PCs básicos).",
+          "type": "winget",
+          "wingetId": "SumatraPDF.SumatraPDF",
+          "officialUrl": "https://www.sumatrapdfreader.org/download-free-pdf-viewer",
+          "section": "Utilitários"
+        },
+        {
+          "id": "adobe-reader",
+          "name": "Adobe Acrobat Reader",
+          "note": "Leitor de PDF (padrão).",
+          "type": "winget",
+          "wingetId": "Adobe.Acrobat.Reader.64-bit",
+          "officialUrl": "https://get.adobe.com/br/reader/",
+          "section": "Utilitários"
+        },
+        {
+          "id": "libreoffice",
+          "name": "LibreOffice",
+          "note": "Pacote Office gratuito (alternativa ao Microsoft Office).",
+          "type": "winget",
+          "wingetId": "TheDocumentFoundation.LibreOffice",
+          "officialUrl": "https://pt-br.libreoffice.org/baixe-ja/libreoffice-novo/",
+          "section": "Utilitários"
+        },
+        {
+          "id": "google-drive",
+          "name": "Google Drive para desktop",
+          "note": "Backup/sincronização (opcional).",
+          "type": "winget",
+          "wingetId": "Google.GoogleDrive",
+          "officialUrl": "https://www.google.com/drive/download/",
+          "section": "Utilitários"
+        },
+        {
+          "id": "anyburn",
+          "name": "AnyBurn",
+          "note": "Gravar ISO/USB/CD/DVD (leve).",
+          "type": "winget",
+          "wingetId": "PowerSoftware.AnyBurn",
+          "officialUrl": "https://anyburn.com/download.php",
+          "section": "Ferramentas"
+        },
+        {
+          "id": "teamviewer",
+          "name": "TeamViewer",
+          "note": "Acesso remoto (suporte).",
+          "type": "winget",
+          "wingetId": "TeamViewer.TeamViewer",
+          "officialUrl": "https://www.teamviewer.com/pt-br/download/windows/",
+          "section": "Ferramentas"
+        },
+        {
+          "id": "zoom",
+          "name": "Zoom",
+          "note": "Videoconferência.",
+          "type": "winget",
+          "wingetId": "Zoom.Zoom",
+          "officialUrl": "https://zoom.us/download",
+          "section": "Comunicação / Jogos"
+        }
+      ]
+    },
+    {
+      "name": "Windows / Ativacao / Extras",
+      "items": [
+        {
+          "id": "winget-update",
+          "name": "Atualizar todos apps (winget upgrade --all)",
+          "type": "ps",
+          "note": "Atualiza tudo que foi instalado via winget.",
+          "command": "winget upgrade --all --include-unknown --accept-package-agreements --accept-source-agreements"
+        },
+        {
+          "id": "mas-activate",
+          "name": "Ativar Windows / Office (MAS)",
+          "type": "mas",
+          "command": "irm https://get.activated.win/ | iex",
+          "note": "Abre o Microsoft Activation Scripts (get.activated.win). Requer internet."
+        },
+        {
+          "id": "christitus",
+          "name": "Chris Titus Tech WinUtil",
+          "type": "mas",
+          "command": "irm https://christitus.com/win | iex",
+          "note": "Utilitario de tweaks/instalacao (CTT)."
+        },
+        {
+          "id": "restore-point",
+          "name": "Criar ponto de restauracao",
+          "type": "ps",
+          "command": "Checkpoint-Computer -Description 'STUR-Toolbox' -RestorePointType 'MODIFY_SETTINGS'",
+          "note": "Cria um ponto de restauracao do sistema."
+        }
+      ]
+    },
+    {
+      "name": "Impressoras / Suporte",
+      "items": [
+        {
+          "id": "hp-smart",
+          "name": "HP Smart / Drivers HP",
+          "note": "Instale o HP Smart ou drivers da sua HP.",
+          "type": "page",
+          "url": "https://support.hp.com/br-pt/drivers",
+          "officialUrl": "https://support.hp.com/br-pt/drivers"
+        },
+        {
+          "id": "epson-support",
+          "name": "Epson Drivers / Suporte",
+          "note": "Drivers e utilitários Epson.",
+          "type": "page",
+          "url": "https://epson.com.br/Suporte/sl/s",
+          "officialUrl": "https://epson.com.br/Suporte/sl/s"
+        },
+        {
+          "id": "canon-support",
+          "name": "Canon Drivers / Suporte",
+          "note": "Drivers e utilitários Canon.",
+          "type": "page",
+          "url": "https://www.canon.com.br/suporte",
+          "officialUrl": "https://www.canon.com.br/suporte"
+        },
+        {
+          "id": "samsung-printer",
+          "name": "Samsung Printer (antigas)",
+          "note": "Suporte para impressoras Samsung antigas.",
+          "type": "page",
+          "url": "https://support.hp.com/br-pt/drivers/printers"
+        }
+      ]
+    },
+    {
+      "name": "Otimização / Ajustes",
+      "items": [
+        {
+          "id": "restore-point-2",
+          "name": "Criar ponto de restauração",
+          "note": "Cria um ponto de restauração antes de mexer no sistema.",
+          "type": "ps",
+          "command": "try { Checkpoint-Computer -Description 'STUR-Toolbox' -RestorePointType 'MODIFY_SETTINGS' -ErrorAction Stop; Write-Host 'Ponto de restauração criado com sucesso.' -ForegroundColor Green } catch { Write-Host ('Falhou (ative a Proteção do Sistema). ' + $_.Exception.Message) -ForegroundColor Yellow }"
+        },
+        {
+          "id": "power-plan",
+          "name": "Plano de energia: Desempenho Máximo",
+          "note": "Ativa o plano de desempenho máximo (útil em desktop).",
+          "type": "ps",
+          "command": "powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 2>$null; powercfg -setactive e9a42b02-d5df-448d-aa00-03f14749eb61; Write-Host 'Plano Desempenho Máximo ativado.' -ForegroundColor Green"
+        },
+        {
+          "id": "disable-hiber",
+          "name": "Desativar hibernação (libera espaço)",
+          "note": "Desativa hibernação e remove o hiberfil.sys.",
+          "type": "ps",
+          "command": "powercfg -h off; Write-Host 'Hibernação desativada.' -ForegroundColor Green"
+        },
+        {
+          "id": "mouse-accel",
+          "name": "Desativar aceleração do mouse",
+          "note": "Desativa “Aprimorar precisão do ponteiro” (bom pra jogo). Requer logoff.",
+          "type": "ps",
+          "command": "reg add \"HKCU\\Control Panel\\Mouse\" /v MouseSpeed /t REG_SZ /d 0 /f | Out-Null; reg add \"HKCU\\Control Panel\\Mouse\" /v MouseThreshold1 /t REG_SZ /d 0 /f | Out-Null; reg add \"HKCU\\Control Panel\\Mouse\" /v MouseThreshold2 /t REG_SZ /d 0 /f | Out-Null; Write-Host 'Aceleração do mouse desativada. Faça logoff para aplicar.' -ForegroundColor Green"
+        },
+        {
+          "id": "temp-clean",
+          "name": "Limpar arquivos temporários",
+          "note": "Limpa TEMP do usuário/Windows e esvazia a lixeira.",
+          "type": "ps",
+          "command": "Remove-Item -Path \"$env:TEMP\\*\" -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item -Path 'C:\\Windows\\Temp\\*' -Recurse -Force -ErrorAction SilentlyContinue; Clear-RecycleBin -Force -ErrorAction SilentlyContinue; Write-Host 'Arquivos temporários limpos.' -ForegroundColor Green"
+        },
+        {
+          "id": "dns-flush",
+          "name": "Limpar cache DNS",
+          "note": "Resolve problemas de navegação/DNS.",
+          "type": "ps",
+          "command": "ipconfig /flushdns | Out-Null; Write-Host 'Cache DNS limpo.' -ForegroundColor Green"
+        },
+        {
+          "id": "sfc-dism",
+          "name": "Reparar Windows (SFC + DISM)",
+          "note": "Verifica e repara arquivos do sistema. Pode demorar.",
+          "type": "ps",
+          "command": "Write-Host 'Rodando DISM...' -ForegroundColor Cyan; DISM /Online /Cleanup-Image /RestoreHealth; Write-Host 'Rodando SFC...' -ForegroundColor Cyan; sfc /scannow; Write-Host 'Concluído.' -ForegroundColor Green"
+        }
+      ]
+    }
+  ]
+}
