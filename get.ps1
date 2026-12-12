@@ -1,6 +1,9 @@
-# STUR Toolbox - launcher (estilo Ghost Toolbox)
+﻿# STUR Toolbox - launcher
 # Uso: irm https://raw.githubusercontent.com/StuartLipe/st-toolbox/main/get.ps1 | iex
 $ErrorActionPreference = 'Stop'
+[Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+$ProgressPreference = 'SilentlyContinue'
+
 $repo = 'StuartLipe/st-toolbox'
 $base = Join-Path $env:LOCALAPPDATA 'STUR-Toolbox'
 New-Item -ItemType Directory -Force -Path $base | Out-Null
@@ -16,6 +19,19 @@ function Get-LatestAssetUrl($name) {
   return $null
 }
 
+function Download-File($url, $out) {
+  $curl = Get-Command curl.exe -ErrorAction SilentlyContinue
+  if ($curl) {
+    & $curl.Source -L --fail --retry 3 -A "STUR-Toolbox" -o $out $url
+    if ($LASTEXITCODE -eq 0 -and (Test-Path $out)) { return }
+  }
+  try {
+    Start-BitsTransfer -Source $url -Destination $out -ErrorAction Stop
+    if (Test-Path $out) { return }
+  } catch {}
+  Invoke-WebRequest -Uri $url -OutFile $out -UseBasicParsing -Headers @{ 'User-Agent' = 'STUR-Toolbox' } -MaximumRedirection 10
+}
+
 $exeUrl = Get-LatestAssetUrl 'STUR-Toolbox.exe'
 $cfgUrl = Get-LatestAssetUrl 'config.json'
 if (-not $exeUrl) { $exeUrl = "https://github.com/$repo/releases/latest/download/STUR-Toolbox.exe" }
@@ -24,8 +40,13 @@ if (-not $cfgUrl) { $cfgUrl = "https://github.com/$repo/releases/latest/download
 $exe = Join-Path $base 'STUR-Toolbox.exe'
 $cfg = Join-Path $base 'config.json'
 
-Invoke-WebRequest -Uri $exeUrl -OutFile $exe -UseBasicParsing -Headers @{ 'User-Agent' = 'STUR-Toolbox' }
-try { Invoke-WebRequest -Uri $cfgUrl -OutFile $cfg -UseBasicParsing -Headers @{ 'User-Agent' = 'STUR-Toolbox' } } catch { Write-Host "config.json nao baixado (ok se ja existir)" -ForegroundColor Yellow }
+Write-Host "Baixando STUR-Toolbox.exe..." -ForegroundColor DarkGray
+Download-File $exeUrl $exe
+Write-Host "Baixando config.json..." -ForegroundColor DarkGray
+try { Download-File $cfgUrl $cfg } catch {}
 
+if (!(Test-Path $exe)) { throw "Download falhou: $exe" }
+
+Unblock-File -Path $exe -ErrorAction SilentlyContinue
 Write-Host "Abrindo STUR Toolbox..." -ForegroundColor Green
 Start-Process -FilePath $exe -WorkingDirectory $base
